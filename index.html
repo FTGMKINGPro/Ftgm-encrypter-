@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HTML ENCRYPTOR TOOL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Bungee Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
+  <!-- Toastify CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" />
+  <style>
+    /* Base Reset for Consistency */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f2f5ff;
+      color: #222;
+      padding: 20px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    h1 {
+      font-family: 'Bungee', cursive;
+      font-size: 2rem;
+      text-align: center;
+      background: linear-gradient(45deg, #ff416c, #ff4b2b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 25px;
+    }
+
+    h2 {
+      font-size: 1rem;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 160px;
+      background: #ffffff;
+      border: 2px solid #ff4b2b;
+      padding: 12px;
+      font-size: 14px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      margin-bottom: 20px;
+      resize: vertical;
+    }
+
+    button {
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      background: linear-gradient(to right, #ff416c, #ff4b2b);
+      color: white;
+      transition: 0.3s;
+      width: 100%;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+      transform: scale(1.02);
+    }
+
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+
+    .whatsapp-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 40px;
+      font-weight: bold;
+      margin-top: 20px;
+      font-size: 15px;
+      transition: 0.3s;
+    }
+
+    .whatsapp-btn:hover {
+      background: #1ebe5d;
+    }
+
+    .whatsapp-btn img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      margin-top: 30px;
+      color: #777;
+    }
+
+    @media screen and (max-width: 600px) {
+      h1 { font-size: 1.6rem; }
+      textarea { min-height: 130px; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+</head>
+<body>
+
+  <h1>FAISAL ENCRYPTOR TOOL</h1>
+
+  <h2>Input HTML Code:</h2>
+  <textarea id="originalHtml" placeholder="Paste your HTML here..."></textarea>
+
+  <button onclick="encryptHtml()">🔐 Encrypt HTML</button>
+
+  <h2>Encrypted Output:</h2>
+  <textarea id="encryptedHtml" readonly placeholder="Encrypted code will appear here..."></textarea>
+
+  <div class="button-group">
+    <button onclick="copyEncrypted()">📋 Copy Code</button>
+    <button onclick="downloadHtml()">💾 Download HTML</button>
+  </div>
+
+<script>
+<!-- code by https://www.html-code-generator.com -->
+document.write(unescape('%20%20%3Ca%20href%3D%22https%3A//whatsapp.com/channel/0029VavHzv259PwTIz1XxJ09%22%20target%3D%22_blank%22%20class%3D%22whatsapp-btn%22%3E%0A%20%20%20%20%3Cimg%20src%3D%22https%3A//upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg%22%20alt%3D%22WA%22%20/%3E%0A%20%20%20%20Developer%0A%20%20%3C/a%3E'));
+</script>
+
+
+  <div class="footer">DEVELOPED BY FAISAL ALI</div>
+
+  <script>
+    function toast(msg, type = "info") {
+      Toastify({
+        text: msg,
+        duration: 3000,
+        gravity: "top",
+        position: "right",
+        backgroundColor:
+          type === "success" ? "#28a745" :
+          type === "error" ? "#dc3545" :
+          "#343a40"
+      }).showToast();
+    }
+
+    // Encode UTF-8 to base64 safely
+    function utf8ToBase64(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function encryptHtml() {
+      const original = document.getElementById('originalHtml').value;
+      if (!original.trim()) {
+        toast("Input is empty!", "error");
+        return;
+      }
+
+      let encrypted = original
+        .replace(/</g, '~lt;')
+        .replace(/>/g, '~gt;')
+        .replace(/\n/g, '~nl;')
+        .replace(/"/g, '~quot;')
+        .replace(/'/g, '~apos;');
+
+      const base64Code = utf8ToBase64(encrypted);
+
+      const output = `<!DOCTYPE html>
+<html>
+<head>
+  <script>
+    function decodeHtml() {
+      let code = "${base64Code}";
+      code = atob(code);
+      code = code.replace(/~lt;/g, '<')
+                .replace(/~gt;/g, '>')
+                .replace(/~nl;/g, '\\n')
+                .replace(/~quot;/g, '"')
+                .replace(/~apos;/g, "'");
+      document.open();
+      document.write(code);
+      document.close();
+    }
+  <\/script>
+</head>
+<body onload="decodeHtml()">
+  Loading...
+</body>
+</html>`;
+
+      document.getElementById('encryptedHtml').value = output;
+      toast("HTML Encrypted Successfully!", "success");
+    }
+
+    function copyEncrypted() {
+      const encryptedText = document.getElementById('encryptedHtml');
+      if (!encryptedText.value) {
+        toast("Nothing to copy!", "error");
+        return;
+      }
+      encryptedText.select();
+      document.execCommand('copy');
+      toast("Copied to clipboard!", "success");
+    }
+
+    function downloadHtml() {
+      const encryptedCode = document.getElementById('encryptedHtml').value;
+      if (!encryptedCode) {
+        toast("Nothing to download!", "error");
+        return;
+      }
+
+      const blob = new Blob([encryptedCode], { type: "text/html" });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = "encrypted by ftgm.html";
+      link.click();
+      toast("HTML File Downloaded!", "success");
+    }
+  </script>
+</body>
+</html>
